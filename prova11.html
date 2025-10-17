@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário Interativo</title>
+    <style>
+        li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cadastro de Usuário</h1>
+    <form id="formulario">
+        <input type="text" id="nome" placeholder="Nome de usuário"><br>
+        <input type="password" id="senha" placeholder="Senha"><br>
+        <input type="tel" id="telefone" placeholder="Telefone"><br>
+        <input type="date" id="nascimento" placeholder="Data de Nascimento"><br>
+        <input type="email" id="email" placeholder="E-mail"><br>
+        <button type="submit">Enviar</button>
+    </form>
+    <button id="limparBtn">Limpar Lista</button>
+    <ul id="listaUsuarios"></ul>
+
+    <script>
+        const formulario = document.getElementById("formulario")
+        const listaUsuarios = document.getElementById("listaUsuarios")
+        const limparBtn = document.getElementById("limparBtn")
+
+        formulario.addEventListener("submit", function(e) {
+            e.preventDefault()
+
+            const nome = document.getElementById("nome").value.trim()
+            const senha = document.getElementById("senha").value.trim()
+            const telefone = document.getElementById("telefone").value.trim()
+            const nascimento = document.getElementById("nascimento").value.trim()
+            const email = document.getElementById("email").value.trim()
+
+            if (!nome || !senha || !telefone || !nascimento || !email) {
+                console.log("Todos os campos devem ser preenchidos.")
+                return
+            }
+
+            const li = document.createElement("li")
+            li.textContent = `Nome: ${nome}, Senha: ${senha}, Telefone: ${telefone}, Nascimento: ${nascimento}, E-mail: ${email}`
+            listaUsuarios.appendChild(li)
+
+            formulario.reset()
+        })
+
+        limparBtn.addEventListener("click", () => {
+            listaUsuarios.innerHTML = ""
+        })
+    </script>
+</body>
+</html>
